@@ -1,52 +1,65 @@
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import "./Login.css";
 
-export default function Login() {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    window.alert("Login UI demo only. Authentication is not connected yet.");
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    if (!email || !password) {
+      alert("Please enter all details");
+      return;
+    }
+
+    alert("Login successful!");
   };
 
   return (
-    <section className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow-sm border-0">
-            <div className="card-body p-4">
-              <h1 className="h3 text-center text-success mb-4">
-                Welcome Back!
-              </h1>
-              <form onSubmit={handleSubmit}>
-                <label className="form-label" htmlFor="loginEmail">
-                  Email
-                </label>
-                <input
-                  id="loginEmail"
-                  className="form-control mb-3"
-                  type="email"
-                  placeholder="Enter your email"
-                  required
-                />
-                <label className="form-label" htmlFor="loginPassword">
-                  Password
-                </label>
-                <input
-                  id="loginPassword"
-                  className="form-control mb-3"
-                  type="password"
-                  placeholder="Enter your password"
-                  required
-                />
-                <button className="btn btn-success w-100" type="submit">
-                  Login
-                </button>
-              </form>
-              <p className="text-center mt-3 mb-0">
-                New to Daily Mart? <Link to="/register">Create an account</Link>
-              </p>
-            </div>
+    <div className="login-container">
+      <div className="login-box">
+        <h1>🛒 Daily Mart</h1>
+
+        <h2>Welcome Back!</h2>
+        <p>Login to continue shopping</p>
+
+        <form onSubmit={handleLogin}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <div className="forgot-password">
+            <Link to="/forgot-password">Forgot Password?</Link>
           </div>
-        </div>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p>
+          Don't have an account?
+          <Link to="/register"> Register</Link>
+        </p>
+
+        <Link to="/">Back to Home</Link>
       </div>
-    </section>
+    </div>
   );
 }
+
+export default Login;

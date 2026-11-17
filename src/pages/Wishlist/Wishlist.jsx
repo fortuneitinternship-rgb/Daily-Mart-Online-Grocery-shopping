@@ -1,19 +1,52 @@
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
 
-export default function Wishlist() {
+function Wishlist() {
+  const [wishlist, setWishlist] = useState([]);
+
+  useEffect(() => {
+    const savedWishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+
+    setWishlist(savedWishlist);
+  }, []);
+
+  const removeWishlist = (id) => {
+    const updatedWishlist = wishlist.filter((item) => item.id !== id);
+
+    setWishlist(updatedWishlist);
+
+    localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
+  };
+
   return (
-    <section className="container py-5">
-      <h1 className="section-title">My Wishlist</h1>
-      <div className="empty-state">
-        <i className="bi bi-heart display-3 text-danger" />
-        <h4 className="mt-3">Your wishlist is empty</h4>
-        <p className="text-muted">
-          Save products you would like to find later.
-        </p>
-        <Link to="/products" className="btn btn-success">
-          Explore Products
-        </Link>
-      </div>
-    </section>
+    <div className="container mt-4">
+      <h2>❤️ My Wishlist</h2>
+
+      {wishlist.length === 0 ? (
+        <h5 className="text-center mt-5">Your wishlist is empty!</h5>
+      ) : (
+        <div className="row">
+          {wishlist.map((item) => (
+            <div className="col-md-3 mb-4" key={item.id}>
+              <div className="card p-3">
+                <h1 className="text-center">{item.image}</h1>
+
+                <h5>{item.name}</h5>
+
+                <p>₹{item.price}</p>
+
+                <button
+                  className="btn btn-danger"
+                  onClick={() => removeWishlist(item.id)}
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
+
+export default Wishlist;
