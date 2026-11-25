@@ -1,44 +1,54 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
+import { useCart } from "../../context/CartContext";
+import { Link } from "react-router-dom";
 
 function Wishlist() {
-  const [wishlist, setWishlist] = useState([]);
-
-  useEffect(() => {
-    const savedWishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
-
-    setWishlist(savedWishlist);
-  }, []);
-
-  const removeWishlist = (id) => {
-    const updatedWishlist = wishlist.filter((item) => item.id !== id);
-
-    setWishlist(updatedWishlist);
-
-    localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
-  };
+  const { wishlist, removeFromWishlist, addToCart } = useCart();
 
   return (
-    <div className="container mt-4">
-      <h2>❤️ My Wishlist</h2>
+    <div className="container mt-5">
+      <h2>My Wishlist ❤️</h2>
 
       {wishlist.length === 0 ? (
-        <h5 className="text-center mt-5">Your wishlist is empty!</h5>
+        <div className="text-center p-5">
+          <h3>Your Wishlist is Empty</h3>
+          <p>Add your favourite products to your wishlist.</p>
+
+          <Link to="/products" className="btn btn-success">
+            Explore Products
+          </Link>
+        </div>
       ) : (
-        <div className="row">
-          {wishlist.map((item) => (
-            <div className="col-md-3 mb-4" key={item.id}>
-              <div className="card p-3">
-                <h1 className="text-center">{item.image}</h1>
+        <div className="row mt-4">
+          {wishlist.map((product) => (
+            <div className="col-md-3 mb-4" key={product.id}>
+              <div className="card p-3 h-100">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  style={{
+                    height: "180px",
+                    width: "100%",
+                    objectFit: "contain",
+                  }}
+                />
 
-                <h5>{item.name}</h5>
+                <h5 className="mt-3">{product.name}</h5>
 
-                <p>₹{item.price}</p>
+                <h6>₹{product.price}</h6>
 
                 <button
-                  className="btn btn-danger"
-                  onClick={() => removeWishlist(item.id)}
+                  className="btn btn-success mb-2"
+                  onClick={() => addToCart(product)}
                 >
-                  Remove
+                  Add to Cart
+                </button>
+
+                <button
+                  className="btn btn-outline-danger"
+                  onClick={() => removeFromWishlist(product.id)}
+                >
+                  Remove ❤️
                 </button>
               </div>
             </div>

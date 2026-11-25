@@ -1,56 +1,49 @@
 import React from "react";
+import { useCart } from "../../context/CartContext";
+import { Link } from "react-router-dom";
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
-  const addToCart = () => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-    const existing = cart.find((item) => item.id === product.id);
-
-    if (existing) {
-      existing.quantity = (existing.quantity || 1) + 1;
-    } else {
-      cart.push({ ...product, quantity: 1 });
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    alert("Product added to cart!");
-  };
-
-  const addToWishlist = () => {
-    const wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
-
-    const exists = wishlist.some((item) => item.id === product.id);
-
-    if (!exists) {
-      wishlist.push(product);
-
-      localStorage.setItem("wishlist", JSON.stringify(wishlist));
-
-      alert("Added to wishlist!");
-    } else {
-      alert("Already in wishlist!");
-    }
-  };
+  const { addToCart, addToWishlist } = useCart();
 
   return (
     <div className="product-card">
-      <div className="product-image">{product.image}</div>
+
+      <div className="product-image">
+        <img src={product.image} alt={product.name} />
+
+        <span className="discount">
+          {product.discount}
+        </span>
+      </div>
 
       <h5>{product.name}</h5>
 
-      <p>₹{product.price}</p>
+      <h6>₹{product.price}</h6>
 
       <del>₹{product.oldPrice}</del>
 
       <p>⭐ {product.rating}</p>
 
-      <span>{product.discount}</span>
+      <div className="product-buttons">
 
-      <button onClick={addToCart}>Add to Cart</button>
+        <button
+          className="btn btn-success"
+          onClick={() => addToCart(product)}
+        >
+          <i className="bi bi-cart-plus"></i> Add to Cart
+        </button>
 
-      <button onClick={addToWishlist}>❤️ Wishlist</button>
+        <button
+          className="btn btn-outline-danger"
+          onClick={() => addToWishlist(product)}
+        >
+          <i className="bi bi-heart"></i> Wishlist
+        </button>
+
+      </div>
+
     </div>
   );
 }

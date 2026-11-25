@@ -9,6 +9,7 @@ export default function Navbar() {
           <i className="bi bi-basket2-fill me-2" />
           Daily Mart
         </Link>
+
         <button
           className="navbar-toggler"
           type="button"
@@ -20,24 +21,28 @@ export default function Navbar() {
         >
           <span className="navbar-toggler-icon" />
         </button>
+
         <div className="collapse navbar-collapse" id="dailyMartNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <NavLink className="nav-link" to="/">
+              <NavLink className="nav-link" to="/" end>
                 Home
               </NavLink>
             </li>
+
             <li className="nav-item">
               <NavLink className="nav-link" to="/products">
                 Products
               </NavLink>
             </li>
+
             <li className="nav-item">
-              <NavLink className="nav-link" to="/products">
+              <NavLink className="nav-link" to="/categories">
                 Categories
               </NavLink>
             </li>
           </ul>
+
           <form
             className="d-flex nav-search me-lg-3 my-2 my-lg-0"
             onSubmit={(event) => event.preventDefault()}
@@ -48,6 +53,7 @@ export default function Navbar() {
               placeholder="Search groceries"
               aria-label="Search groceries"
             />
+
             <button
               className="btn btn-outline-success"
               type="submit"
@@ -56,13 +62,16 @@ export default function Navbar() {
               <i className="bi bi-search" />
             </button>
           </form>
+
           <div className="d-flex align-items-center gap-3 py-2">
-            <Link to="/wishlist" className="nav-icon" aria-label="Wishlist">
-              <i className="bi bi-heart fs-5" />
+            <Link to="/wishlist" className="nav-link">
+              <i className="bi bi-heart fs-4"></i>
             </Link>
-            <Link to="/cart" className="nav-icon" aria-label="Cart">
-              <i className="bi bi-cart3 fs-5" />
+
+            <Link to="/cart" className="nav-link">
+              <i className="bi bi-cart3 fs-4"></i>
             </Link>
+
             <Link to="/login" className="btn btn-success btn-sm px-3">
               Login
             </Link>
