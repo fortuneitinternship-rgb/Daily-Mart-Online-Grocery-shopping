@@ -1,0 +1,89 @@
+.orders-page {
+  padding: 40px 8%;
+  background: #f5faf7;
+  min-height: 80vh;
+}
+
+.orders-page h2 {
+  color: #218838;
+  font-weight: 700;
+}
+
+.no-orders {
+  text-align: center;
+  background: white;
+  padding: 60px 20px;
+  margin-top: 30px;
+  border-radius: 12px;
+}
+
+.no-orders i {
+  font-size: 60px;
+  color: #218838;
+}
+
+.no-orders button {
+  background: #218838;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+}
+
+.order-card {
+  background: white;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5eee5;
+}
+
+.order-header,
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-status {
+  background: #e5f5e9;
+  color: #218838;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+.order-product img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  background: #f5faf4;
+  border-radius: 8px;
+}
+
+.order-product p {
+  margin-bottom: 5px;
+  color: #777;
+}
+
+.order-footer button {
+  background: #218838;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.order-footer button:hover {
+  background: #176b2c;
+}
