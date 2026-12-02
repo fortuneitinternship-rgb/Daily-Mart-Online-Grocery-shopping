@@ -1,7 +1,11 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, afterEach } from "vitest";
+import { render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Navbar from "./Navbar";
+
+afterEach(() => {
+  cleanup();
+});
 
 describe("Daily Mart Navbar Testing", () => {
   it("should display Daily Mart brand name", () => {
@@ -49,7 +53,7 @@ describe("Daily Mart Navbar Testing", () => {
 
     expect(screen.getByRole("link", { name: "Categories" })).toHaveAttribute(
       "href",
-      "/products",
+      "/categories",
     );
   });
 
@@ -96,8 +100,9 @@ describe("Daily Mart Navbar Testing", () => {
       </MemoryRouter>,
     );
 
-    expect(
-      screen.getAllByRole("link", { name: "Login" }).length,
-    ).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "Login" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
   });
 });

@@ -9,7 +9,7 @@ export default function Footer() {
   const handleSubscribe = (e) => {
     e.preventDefault();
 
-    if (!email) {
+    if (!email.trim()) {
       setMessage("Please enter your email address.");
       return;
     }
@@ -20,19 +20,35 @@ export default function Footer() {
 
   return (
     <footer className="daily-footer">
-      {/* Footer Main Section */}
       <div className="footer-container">
         <div className="footer-row">
           {/* Column 1: Daily Mart */}
           <div className="footer-column">
-            <h3>[SPEC] DAILY MART</h3>
+            <h3>DAILY MART</h3>
 
             <p>
-              Low-fidelity wireframe architectural blueprint for daily
-              essentials procurement and inventory fulfillment.
+              Your trusted online grocery shopping destination. Get fresh
+              fruits, vegetables, dairy products, snacks, and daily essentials
+              delivered to your doorstep.
             </p>
 
-            <span className="system-version">SYS_VER: 2.4.0 // SCHEMATIC</span>
+            <div className="footer-social">
+              <a href="#" aria-label="Facebook">
+                <i className="bi bi-facebook"></i>
+              </a>
+
+              <a href="#" aria-label="Instagram">
+                <i className="bi bi-instagram"></i>
+              </a>
+
+              <a href="#" aria-label="Twitter">
+                <i className="bi bi-twitter"></i>
+              </a>
+
+              <a href="#" aria-label="YouTube">
+                <i className="bi bi-youtube"></i>
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Customer Service */}
@@ -41,79 +57,84 @@ export default function Footer() {
 
             <ul>
               <li>
-                <Link to="/orders">Order Tracking & Status</Link>
+                <Link to="/orders">My Orders</Link>
               </li>
 
               <li>
-                <Link to="/delivery">Fulfillment & Delivery Specs</Link>
+                <Link to="/track-order">Track Your Order</Link>
               </li>
 
               <li>
-                <Link to="/returns">Returns & Replacement Policy</Link>
+                <Link to="/contact">Help & Support</Link>
               </li>
 
               <li>
-                <Link to="/contact">Helpdesk Ticketing</Link>
+                <Link to="/contact">Contact Us</Link>
               </li>
             </ul>
           </div>
 
           {/* Column 3: Categories */}
           <div className="footer-column">
-            <h3>CATEGORIES</h3>
+            <h3>POPULAR CATEGORIES</h3>
 
             <ul>
               <li>
-                <Link to="/products">01 // Fresh Produce & Greens</Link>
+                <Link to="/categories">Fresh Fruits</Link>
               </li>
 
               <li>
-                <Link to="/products">02 // Dairy & Refrigerated</Link>
+                <Link to="/categories">Fresh Vegetables</Link>
               </li>
 
               <li>
-                <Link to="/products">03 // Pantry Staples & Grains</Link>
+                <Link to="/categories">Dairy Products</Link>
               </li>
 
               <li>
-                <Link to="/products">04 // Household & Sanitation</Link>
+                <Link to="/categories">Snacks & Beverages</Link>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Newsletter */}
           <div className="footer-column newsletter">
-            <h3>NEWSLETTER SIGNUP</h3>
+            <h3>NEWSLETTER</h3>
 
-            <p>Subscribe to stock alerts and weekly inventory drops.</p>
+            <p>
+              Subscribe to receive the latest offers, discounts, and updates
+              from Daily Mart.
+            </p>
 
             <form onSubmit={handleSubscribe}>
               <div className="newsletter-form">
                 <input
                   type="email"
-                  placeholder="developer@domain.wire"
+                  placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  aria-label="Email address"
                   required
                 />
 
-                <button type="submit">SUBMIT</button>
+                <button type="submit">SUBSCRIBE</button>
               </div>
             </form>
 
-            {message && <p className="newsletter-message">{message}</p>}
+            {message && (
+              <p className="newsletter-message" role="status">
+                {message}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Footer Bottom */}
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} DAILY MART COMMERCE FRAMEWORK. ALL
-            RIGHTS RESERVED. [WIREFRAME VIEW]
-          </p>
+          <p>© {new Date().getFullYear()} DAILY MART. ALL RIGHTS RESERVED.</p>
 
           <div className="payment-section">
-            <span>PAYMENT_SPECS:</span>
+            <span>WE ACCEPT:</span>
 
             <span className="payment-box">VISA</span>
             <span className="payment-box">MC</span>

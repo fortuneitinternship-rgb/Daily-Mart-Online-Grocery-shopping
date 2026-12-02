@@ -19,7 +19,6 @@ export default function Navbar() {
   useEffect(() => {
     const updateLoginStatus = () => {
       setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
-
       setUserName(localStorage.getItem("userName") || "");
     };
 
@@ -130,18 +129,20 @@ export default function Navbar() {
               type="submit"
               aria-label="Search"
             >
-              <i className="bi bi-search" />
+              <i className="bi bi-search" aria-hidden="true" />
             </button>
           </form>
 
           {/* Wishlist, Cart and Profile */}
           <div className="d-flex align-items-center gap-3 py-2">
-            <Link to="/wishlist" className="nav-link">
-              <i className="bi bi-heart fs-4"></i>
+            {/* Wishlist */}
+            <Link to="/wishlist" className="nav-link" aria-label="Wishlist">
+              <i className="bi bi-heart fs-4" aria-hidden="true"></i>
             </Link>
 
-            <Link to="/cart" className="nav-link">
-              <i className="bi bi-cart3 fs-4"></i>
+            {/* Cart */}
+            <Link to="/cart" className="nav-link" aria-label="Cart">
+              <i className="bi bi-cart3 fs-4" aria-hidden="true"></i>
             </Link>
 
             {/* Profile Section */}
@@ -153,16 +154,18 @@ export default function Navbar() {
                   onClick={() => setShowMenu(!showMenu)}
                   aria-label="Open profile menu"
                   aria-expanded={showMenu}
+                  type="button"
                 >
-                  {userName.charAt(0).toUpperCase()}
+                  {userName.charAt(0).toUpperCase() || "U"}
                 </button>
 
                 {/* Dropdown Menu */}
                 {showMenu && (
                   <div className="profile-dropdown">
+                    {/* Profile Information */}
                     <div className="profile-header">
                       <div className="profile-avatar-small">
-                        {userName.charAt(0).toUpperCase()}
+                        {userName.charAt(0).toUpperCase() || "U"}
                       </div>
 
                       <div>
@@ -173,34 +176,32 @@ export default function Navbar() {
 
                     <hr />
 
+                    {/* My Profile */}
                     <Link to="/profile" onClick={() => setShowMenu(false)}>
                       <i className="bi bi-person me-2"></i>
                       My Profile
                     </Link>
 
+                    {/* My Orders */}
                     <Link to="/orders" onClick={() => setShowMenu(false)}>
                       <i className="bi bi-box-seam me-2"></i>
                       My Orders
                     </Link>
 
-                    <Link to="/wishlist" onClick={() => setShowMenu(false)}>
-                      <i className="bi bi-heart me-2"></i>
-                      My Wishlist
-                    </Link>
-
-                    <Link to="/cart" onClick={() => setShowMenu(false)}>
-                      <i className="bi bi-cart me-2"></i>
-                      My Cart
-                    </Link>
-
                     <hr />
 
-                    <button onClick={handleAddAccount}>
+                    {/* Add Another Account */}
+                    <button type="button" onClick={handleAddAccount}>
                       <i className="bi bi-person-plus me-2"></i>
                       Add Another Account
                     </button>
 
-                    <button className="logout-option" onClick={handleLogout}>
+                    {/* Logout */}
+                    <button
+                      type="button"
+                      className="logout-option"
+                      onClick={handleLogout}
+                    >
                       <i className="bi bi-box-arrow-right me-2"></i>
                       Logout
                     </button>
@@ -208,6 +209,7 @@ export default function Navbar() {
                 )}
               </div>
             ) : (
+              /* Login */
               <Link to="/login" className="btn btn-success btn-sm px-3">
                 Login
               </Link>

@@ -218,185 +218,196 @@ const products = [
     discount: "33% OFF",
     image: "https://cdn.dotpe.in/longtail/store-items/6732496/OA3cAfN5.jpeg",
   },
-// MORE CHIPS AND SNACKS
+  // MORE CHIPS AND SNACKS
 
-{
-  id: 401,
-  name: "Doritos Sweet Chilli Chips",
-  brand: "Doritos",
-  category: "Chips",
-  price: 20,
-  oldPrice: 25,
-  rating: 4.5,
-  image: "https://www.jiomart.com/images/product/original/490001321/doritos-sweet-chilli-flavour-nachos-60-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 402,
-  name: "Bingo Mad Angles",
-  brand: "Bingo",
-  category: "Chips",
-  price: 20,
-  oldPrice: 25,
-  rating: 4.4,
-  image: "https://www.jiomart.com/images/product/original/490001325/bingo-mad-angles-achaari-masti-72-g-product-images-o490001325-p490001325-0-202203150719.jpg"
-},
-{
-  id: 403,
-  name: "Haldiram's Aloo Bhujia",
-  brand: "Haldiram's",
-  category: "Snacks",
-  price: 45,
-  oldPrice: 50,
-  rating: 4.6,
-  image: "https://www.jiomart.com/images/product/original/490001321/haldirams-aloo-bhujia-200-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
+  {
+    id: 401,
+    name: "Doritos Sweet Chilli Chips",
+    brand: "Doritos",
+    category: "Chips",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.5,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/doritos-sweet-chilli-flavour-nachos-60-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 402,
+    name: "Bingo Mad Angles",
+    brand: "Bingo",
+    category: "Chips",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.4,
+    image:
+      "https://www.jiomart.com/images/product/original/490001325/bingo-mad-angles-achaari-masti-72-g-product-images-o490001325-p490001325-0-202203150719.jpg",
+  },
+  {
+    id: 403,
+    name: "Haldiram's Aloo Bhujia",
+    brand: "Haldiram's",
+    category: "Snacks",
+    price: 45,
+    oldPrice: 50,
+    rating: 4.6,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/haldirams-aloo-bhujia-200-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
 
-// MORE CHOCOLATES
+  // MORE CHOCOLATES
 
-{
-  id: 404,
-  name: "Cadbury 5 Star Chocolate",
-  brand: "Cadbury",
-  category: "Chocolates",
-  price: 20,
-  oldPrice: 25,
-  rating: 4.6,
-  image: "https://www.jiomart.com/images/product/original/490001321/cadbury-5-star-chocolate-bar-38-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 405,
-  name: "Nestle Munch Chocolate",
-  brand: "Nestle",
-  category: "Chocolates",
-  price: 10,
-  oldPrice: 12,
-  rating: 4.5,
-  image: "https://www.jiomart.com/images/product/original/490001321/nestle-munch-crunchy-chocolate-11-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 406,
-  name: "Cadbury Gems",
-  brand: "Cadbury",
-  category: "Chocolates",
-  price: 10,
-  oldPrice: 10,
-  rating: 4.7,
-  image: "https://www.jiomart.com/images/product/original/490001321/cadbury-gems-chocolate-9-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
+  {
+    id: 404,
+    name: "Cadbury 5 Star Chocolate",
+    brand: "Cadbury",
+    category: "Chocolates",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.6,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/cadbury-5-star-chocolate-bar-38-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 405,
+    name: "Nestle Munch Chocolate",
+    brand: "Nestle",
+    category: "Chocolates",
+    price: 10,
+    oldPrice: 12,
+    rating: 4.5,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/nestle-munch-crunchy-chocolate-11-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 406,
+    name: "Cadbury Gems",
+    brand: "Cadbury",
+    category: "Chocolates",
+    price: 10,
+    oldPrice: 10,
+    rating: 4.7,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/cadbury-gems-chocolate-9-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
 
-// MORE BISCUITS
+  // MORE BISCUITS
 
-{
-  id: 407,
-  name: "Britannia Bourbon Biscuits",
-  brand: "Britannia",
-  category: "Biscuits",
-  price: 30,
-  oldPrice: 35,
-  rating: 4.5,
-  image: "https://www.jiomart.com/images/product/original/490001321/britannia-bourbon-the-original-chocolate-cream-biscuits-150-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 408,
-  name: "Sunfeast Dark Fantasy",
-  brand: "Sunfeast",
-  category: "Biscuits",
-  price: 40,
-  oldPrice: 45,
-  rating: 4.8,
-  image: "https://www.jiomart.com/images/product/original/490001321/sunfeast-dark-fantasy-choco-fills-75-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 409,
-  name: "Parle Hide & Seek",
-  brand: "Parle",
-  category: "Biscuits",
-  price: 30,
-  oldPrice: 35,
-  rating: 4.6,
-  image: "https://www.jiomart.com/images/product/original/490001321/parle-hide-seek-chocolate-chip-cookies-100-g-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
+  {
+    id: 407,
+    name: "Britannia Bourbon Biscuits",
+    brand: "Britannia",
+    category: "Biscuits",
+    price: 30,
+    oldPrice: 35,
+    rating: 4.5,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/britannia-bourbon-the-original-chocolate-cream-biscuits-150-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 408,
+    name: "Sunfeast Dark Fantasy",
+    brand: "Sunfeast",
+    category: "Biscuits",
+    price: 40,
+    oldPrice: 45,
+    rating: 4.8,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/sunfeast-dark-fantasy-choco-fills-75-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 409,
+    name: "Parle Hide & Seek",
+    brand: "Parle",
+    category: "Biscuits",
+    price: 30,
+    oldPrice: 35,
+    rating: 4.6,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/parle-hide-seek-chocolate-chip-cookies-100-g-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
 
-// MORE SHAMPOOS
+  // MORE SHAMPOOS
 
-{
-  id: 410,
-  name: "Sunsilk Black Shine Shampoo",
-  brand: "Sunsilk",
-  category: "Shampoo",
-  price: 55,
-  oldPrice: 65,
-  rating: 4.5,
-  image: "https://www.jiomart.com/images/product/original/490001321/sunsilk-stunning-black-shine-shampoo-80-ml-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 411,
-  name: "Dove Intense Repair Shampoo",
-  brand: "Dove",
-  category: "Shampoo",
-  price: 110,
-  oldPrice: 125,
-  rating: 4.7,
-  image: "https://www.jiomart.com/images/product/original/490001321/dove-intense-repair-shampoo-180-ml-product-images-o490001321-p490001321-0-202203150719.jpg"
-},
-{
-  id: 412,
-  name: "Clinic Plus Shampoo",
-  brand: "Clinic Plus",
-  category: "Shampoo",
-  price: 120,
-  oldPrice: 140,
-  rating: 4.5,
-  image: "https://www.bbassets.com/media/uploads/p/l/40019013_14-clinic-plus-strong-long-health-shampoo.jpg"
-},
-// CHIPS
-{
-  id: 401,
-  name: "Lay's Classic Chips",
-  brand: "Lay's",
-  category: "Chips",
-  price: 20,
-  oldPrice: 25,
-  rating: 4.5,
-  image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500"
-},
+  {
+    id: 410,
+    name: "Sunsilk Black Shine Shampoo",
+    brand: "Sunsilk",
+    category: "Shampoo",
+    price: 55,
+    oldPrice: 65,
+    rating: 4.5,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/sunsilk-stunning-black-shine-shampoo-80-ml-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 411,
+    name: "Dove Intense Repair Shampoo",
+    brand: "Dove",
+    category: "Shampoo",
+    price: 110,
+    oldPrice: 125,
+    rating: 4.7,
+    image:
+      "https://www.jiomart.com/images/product/original/490001321/dove-intense-repair-shampoo-180-ml-product-images-o490001321-p490001321-0-202203150719.jpg",
+  },
+  {
+    id: 412,
+    name: "Clinic Plus Shampoo",
+    brand: "Clinic Plus",
+    category: "Shampoo",
+    price: 120,
+    oldPrice: 140,
+    rating: 4.5,
+    image:
+      "https://www.bbassets.com/media/uploads/p/l/40019013_14-clinic-plus-strong-long-health-shampoo.jpg",
+  },
+  // CHIPS
+  {
+    id: 413,
+    name: "Lay's Classic Chips",
+    brand: "Lay's",
+    category: "Chips",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.5,
+    image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500",
+  },
 
-// CHOCOLATES
-{
-  id: 402,
-  name: "Chocolate Bar",
-  brand: "Cadbury",
-  category: "Chocolates",
-  price: 40,
-  oldPrice: 45,
-  rating: 4.7,
-  image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"
-},
+  // CHOCOLATES
+  {
+    id: 414,
+    name: "Chocolate Bar",
+    brand: "Cadbury",
+    category: "Chocolates",
+    price: 40,
+    oldPrice: 45,
+    rating: 4.7,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500",
+  },
 
-// BISCUITS
-{
-  id: 403,
-  name: "Chocolate Biscuits",
-  brand: "Britannia",
-  category: "Biscuits",
-  price: 30,
-  oldPrice: 35,
-  rating: 4.5,
-  image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"
-},
+  // BISCUITS
+  {
+    id: 415,
+    name: "Chocolate Biscuits",
+    brand: "Britannia",
+    category: "Biscuits",
+    price: 30,
+    oldPrice: 35,
+    rating: 4.5,
+    image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500",
+  },
 
-// SHAMPOO
-{
-  id: 404,
-  name: "Shampoo",
-  brand: "Dove",
-  category: "Shampoo",
-  price: 110,
-  oldPrice: 125,
-  rating: 4.6,
-  image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
-}
-  
+  // SHAMPOO
+  {
+    id: 416,
+    name: "Shampoo",
+    brand: "Dove",
+    category: "Shampoo",
+    price: 110,
+    oldPrice: 125,
+    rating: 4.6,
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500",
+  },
 ];
 
 export default products;
