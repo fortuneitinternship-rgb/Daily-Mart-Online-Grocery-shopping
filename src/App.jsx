@@ -18,42 +18,66 @@ import Register from "./pages/Register/Register";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
 import OrderTracking from "./pages/OrderTracking/OrderTracking";
 
+import AdminLogin from "./pages/Admin/AdminLogin";
+
+import ProtectedAdminRoute from "./components/ProtectedAdminRoute";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+
+import Invoice from "./pages/Invoice/Invoice";
+
 function App() {
   const location = useLocation();
 
-  // Hide customer Navbar and Footer on Admin page
-  const isAdmin = location.pathname.startsWith("/admin");
+  // HIDE NAVBAR AND FOOTER ON ADMIN AND INVOICE PAGES
+  const hideLayout =
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/invoice");
 
   return (
     <>
-      {!isAdmin && <Navbar />}
+      {/* CUSTOMER NAVBAR */}
+      {!hideLayout && <Navbar />}
 
       <Routes>
+        {/* CUSTOMER HOME PAGE */}
         <Route path="/" element={<Home />} />
 
+        {/* CUSTOMER SHOPPING PAGES */}
         <Route path="/products" element={<Products />} />
-
-        {/* Admin Dashboard */}
-        <Route path="/admin" element={<Admin />} />
-
         <Route path="/categories" element={<Categories />} />
-        <Route path="/orders" element={<Orders />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
 
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-
-        <Route path="/wishlist" element={<Wishlist />} />
-
+        {/* LOGIN AND REGISTER */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
+        {/* PROTECTED CUSTOMER PAGES */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/invoice/:id" element={<Invoice />} />
+        </Route>
+
+        {/* PRODUCT DETAILS */}
         <Route path="/product/:id" element={<ProductDetails />} />
+
+        {/* ORDER TRACKING */}
         <Route path="/track-order/:id" element={<OrderTracking />} />
+
+        {/* ADMIN LOGIN */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* PROTECTED ADMIN DASHBOARD */}
+        <Route element={<ProtectedAdminRoute />}>
+          <Route path="/admin" element={<Admin />} />
+        </Route>
       </Routes>
 
-      {!isAdmin && <Footer />}
+      {/* CUSTOMER FOOTER */}
+      {!hideLayout && <Footer />}
     </>
   );
 }

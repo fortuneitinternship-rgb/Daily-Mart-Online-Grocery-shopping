@@ -87,3 +87,15 @@
 .order-footer button:hover {
   background: #176b2c;
 }
+.invoice-btn {
+  background-color: #198754;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.invoice-btn:hover {
+  background-color: #146c43;
+}

@@ -15,13 +15,13 @@ function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // Check empty fields
+    // CHECK EMPTY FIELDS
     if (!email || !password) {
       alert("Please enter all details");
       return;
     }
 
-    // Password validation
+    // PASSWORD VALIDATION
     const passwordPattern = /^[A-Z](?=.*\d).{7,}$/;
 
     if (!passwordPattern.test(password)) {
@@ -31,42 +31,44 @@ function Login() {
       return;
     }
 
-    // Get registered user name, if available
+    // GET REGISTERED USER NAME
     const savedName = localStorage.getItem("userName");
 
-    // Store login details
+    // STORE LOGIN DETAILS
     localStorage.setItem("isLoggedIn", "true");
     localStorage.setItem("userEmail", email);
 
-    // Use saved name or email prefix
+    // SAVE USER NAME
     if (!savedName) {
       localStorage.setItem("userName", email.split("@")[0]);
     }
 
-    // Update Navbar immediately
+    // UPDATE NAVBAR
     window.dispatchEvent(new Event("authChanged"));
 
     alert("Login successful!");
 
-    // Get previous page and action
+    // GET PREVIOUS PAGE AND ACTION
     const { from, action, product } = location.state || {};
 
-    // Add product to cart after login
+    // ADD PRODUCT TO CART AFTER LOGIN
     if (action === "cart" && product) {
       addToCart(product);
-      navigate("/cart");
+      navigate("/cart", { replace: true });
       return;
     }
 
-    // Add product to wishlist after login
+    // ADD PRODUCT TO WISHLIST AFTER LOGIN
     if (action === "wishlist" && product) {
       addToWishlist(product);
-      navigate("/wishlist");
+      navigate("/wishlist", { replace: true });
       return;
     }
 
-    // Navigate to previous page
-    navigate(from?.pathname || from || "/products");
+    // REDIRECT TO REQUESTED PAGE AFTER LOGIN
+    const redirectPath = from?.pathname || from || "/products";
+
+    navigate(redirectPath, { replace: true });
   };
 
   return (
@@ -79,7 +81,7 @@ function Login() {
         <p>Login to continue shopping</p>
 
         <form onSubmit={handleLogin}>
-          {/* Email */}
+          {/* EMAIL */}
           <label>Email Address</label>
 
           <input
@@ -90,7 +92,7 @@ function Login() {
             required
           />
 
-          {/* Password */}
+          {/* PASSWORD */}
           <label>Password</label>
 
           <input
@@ -107,12 +109,12 @@ function Login() {
             and contain at least one number.
           </small>
 
-          {/* Forgot Password */}
+          {/* FORGOT PASSWORD */}
           <div className="forgot-password">
             <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
-          {/* Login Button */}
+          {/* LOGIN BUTTON */}
           <button type="submit">Login</button>
         </form>
 

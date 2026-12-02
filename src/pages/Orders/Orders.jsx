@@ -54,6 +54,13 @@ export default function Orders() {
               <button onClick={() => navigate(`/track-order/${order.id}`)}>
                 Track Order
               </button>
+
+              <button
+                onClick={() => navigate(`/invoice/${order.id}`)}
+                className="invoice-btn"
+              >
+                <i className="bi bi-receipt"></i> View Invoice
+              </button>
             </div>
           </div>
         ))

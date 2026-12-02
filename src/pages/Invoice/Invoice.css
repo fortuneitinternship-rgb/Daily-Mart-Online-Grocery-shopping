@@ -1,0 +1,186 @@
+.invoice-page {
+  background: #f4f7f4;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+.invoice-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.invoice-actions {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.invoice-actions button {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.invoice-actions button:hover {
+  background: #146c43;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.invoice-header h1 {
+  color: #198754;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.invoice-header p {
+  color: #666;
+}
+
+.invoice-title {
+  text-align: right;
+}
+
+.invoice-title h2 {
+  color: #198754;
+  font-size: 28px;
+}
+
+.invoice-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 35px 0;
+}
+
+.invoice-details h3 {
+  color: #198754;
+  margin-bottom: 12px;
+}
+
+.invoice-details p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.invoice-section-title {
+  margin: 25px 0 15px;
+  color: #198754;
+}
+
+.invoice-table-wrapper {
+  overflow-x: auto;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #ddd;
+  padding: 13px;
+  text-align: left;
+}
+
+.invoice-table th {
+  background: #198754;
+  color: white;
+}
+
+.invoice-table tbody tr:nth-child(even) {
+  background: #f5f8f5;
+}
+
+.invoice-summary {
+  width: 350px;
+  max-width: 100%;
+  margin: 30px 0 30px auto;
+}
+
+.invoice-summary div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.invoice-grand-total {
+  font-size: 20px;
+  color: #198754;
+  font-weight: bold;
+}
+
+.invoice-footer {
+  text-align: center;
+  border-top: 1px solid #ddd;
+  padding-top: 25px;
+  margin-top: 40px;
+}
+
+.invoice-footer h3 {
+  color: #198754;
+}
+
+.invoice-not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.invoice-not-found button {
+  background: #198754;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .invoice-page {
+    background: white;
+    padding: 0;
+  }
+
+  .invoice-actions {
+    display: none !important;
+  }
+
+  .invoice-container {
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .invoice-table {
+    page-break-inside: auto;
+  }
+
+  .invoice-table tr {
+    page-break-inside: avoid;
+  }
+}

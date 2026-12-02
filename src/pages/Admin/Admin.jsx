@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import productsData from "../../data/products";
 import "./Admin.css";
@@ -31,8 +32,9 @@ const monthlySales = [
 ];
 
 export default function Admin() {
-  const [activePage, setActivePage] = useState("Dashboard");
+  const navigate = useNavigate();
 
+  const [activePage, setActivePage] = useState("Dashboard");
   // GET ORDERS FROM CART CONTEXT
   const { orders = [], updateOrderStatus } = useCart();
 
@@ -252,12 +254,14 @@ export default function Admin() {
   ];
 
   // LOGOUT
+  // LOGOUT
   const logout = () => {
     if (window.confirm("Are you sure you want to logout?")) {
-      alert("Logout functionality will be connected with authentication.");
+      localStorage.removeItem("adminLoggedIn");
+      localStorage.removeItem("adminName");
+      navigate("/admin/login", { replace: true });
     }
   };
-
   // DASHBOARD
   const renderDashboard = () => (
     <>
