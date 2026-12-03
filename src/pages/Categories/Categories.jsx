@@ -60,16 +60,22 @@ function Categories() {
               <div className="form-check" key={category}>
                 <input
                   type="radio"
+                  id={`category-${category}`}
                   className="form-check-input"
                   name="category"
+                  value={category}
                   checked={selectedCategory === category}
                   onChange={() => setSelectedCategory(category)}
                 />
 
-                <label className="form-check-label">{category}</label>
+                <label
+                  htmlFor={`category-${category}`}
+                  className="form-check-label"
+                >
+                  {category}
+                </label>
               </div>
             ))}
-
             <hr />
 
             <h5>Price Range</h5>
